@@ -1,0 +1,5 @@
+# Contoh bentuk rahasia untuk uji lokal saja (wrangler dev).
+# Salin ke .dev.vars (sudah di-gitignore) dan isi sendiri.
+# Di Cloudflare sungguhan pakai Workers secrets, BUKAN berkas ini.
+NVIDIA_API_KEY=
+KAIWA_ACCESS_CODE=

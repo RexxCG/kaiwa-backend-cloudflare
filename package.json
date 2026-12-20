@@ -1,0 +1,1 @@
+{"description":"Backend perantara Kaiwa NihongoKu di Cloudflare Workers","devDependencies":{"wrangler":"^4.0.0"},"name":"nihongoku-kaiwa-backend","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","test":"node --test test/worker.test.js"},"type":"module","version":"1.0.0"}

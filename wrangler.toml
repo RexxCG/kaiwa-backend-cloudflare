@@ -1,0 +1,26 @@
+# Backend Kaiwa NihongoKu di Cloudflare Workers (gratis).
+# Rahasia NVIDIA_API_KEY dan KAIWA_ACCESS_CODE TIDAK ditulis di sini;
+# keduanya Workers secrets (dashboard Settings > Variables and Secrets,
+# atau `npx wrangler secret put ...`).
+
+name = "nihongoku-kaiwa-backend"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Batas pemakaian (bukan rahasia). Sama seperti backend VM/Render.
+[vars]
+KAIWA_MAX_PER_MINUTE = "10"
+KAIWA_MAX_PER_DAY = "200"
+KAIWA_MAX_GLOBAL_PER_MINUTE = "20"
+KAIWA_MAX_GLOBAL_PER_DAY = "500"
+
+# Penghitung batas pemakaian persis di satu Durable Object SQLite
+# (tersedia di Workers Free plan).
+[[durable_objects.bindings]]
+name = "USAGE_COUNTER"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]
