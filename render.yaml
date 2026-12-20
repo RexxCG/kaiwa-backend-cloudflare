@@ -1,0 +1,29 @@
+# Blueprint Render gratis untuk backend Kaiwa NihongoKu.
+# Rahasia (sync: false) diminta Render saat deploy pertama dan hanya
+# tersimpan di dashboard Render, tidak pernah di berkas ini/repo/APK.
+services:
+  - type: web
+    name: nihongoku-kaiwa-backend
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      # Rahasia: isi langsung di dashboard Render.
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: KAIWA_ACCESS_CODE
+        sync: false
+      # Batas pemakaian tetap (sama seperti di VM).
+      - key: KAIWA_MAX_PER_MINUTE
+        value: "10"
+      - key: KAIWA_MAX_PER_DAY
+        value: "200"
+      - key: KAIWA_MAX_GLOBAL_PER_MINUTE
+        value: "20"
+      - key: KAIWA_MAX_GLOBAL_PER_DAY
+        value: "500"
+      # Penghitung pemakaian di /tmp: hilang saat layanan tidur/
+      # restart (filesystem gratis Render memang sementara).
+      - key: KAIWA_DB
+        value: /tmp/kaiwa-usage.sqlite3
